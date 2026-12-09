@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUX HUB — Plataforma de Governança Cadastral, RCAs &amp; SDR Inteligente</title>
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('lux_theme_preference') || 'dark';
+        var resolved = pref === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-pref', resolved);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme-pref', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" onclick="closeMobileNav()"></div>
+
+  <div class="app-shell">
+    <!-- COLLAPSIBLE SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">LX</div>
+        <div class="brand-copy">
+          <span class="brand-title">LUX HUB</span>
+          <span class="brand-tag">Revenue &amp; Data Governance</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Operação</div>
+
+        <button class="nav-item active" data-mod="overview" title="Visão Geral">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span class="nav-label">Visão Geral</span>
+        </button>
+
+        <button class="nav-item" data-mod="sanitization" title="Saneamento &amp; Cadastros">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          <span class="nav-label">Saneamento &amp; Cadastros</span>
+        </button>
+
+        <button class="nav-item" data-mod="reviews" title="Fila de Revisão">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          <span class="nav-label">Fila de Revisão</span>
+          <span class="nav-badge" id="nav-badge-reviews" style="display:none;">0</span>
+        </button>
+
+        <div class="sidebar-section-title">Relacionamento</div>
+
+        <button class="nav-item" data-mod="contacts" title="Contatos &amp; Propriedade">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-label">Contatos &amp; Propriedade</span>
+        </button>
+
+        <button class="nav-item" data-mod="sdr" title="SDR, WhatsApp &amp; Vendas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span class="nav-label">SDR, WhatsApp &amp; Vendas</span>
+          <span class="nav-badge neutral" id="nav-badge-sdr" style="display:none;">0</span>
+        </button>
+
+        <div class="sidebar-section-title">Governança</div>
+
+        <button class="nav-item" data-mod="audit" title="Auditoria &amp; Relatórios">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span class="nav-label">Auditoria</span>
+        </button>
+        <div class="sidebar-section-title">Apresentação</div>
+
+        <a class="nav-item" href="/apresentacao" style="text-decoration:none;" title="Página do Produto LUX • Strata Intelligence">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="nav-label">Produto (Strata)</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="sidebar-footer-text">LUX HUB • Strata Intelligence</span>
+        <button class="icon-btn" onclick="toggleSidebar()" title="Recolher / Expandir Menu">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" onclick="handleMenuButton()" title="Alternar navegação">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="page-title">Visão Geral Executiva</h1>
+            <p id="page-subtitle">Monitoramento em tempo real de saneamento cadastral, propriedade de RCAs e conversão SDR</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>Motor Idempotente Online</span>
+          </div>
+
+          <div class="rbac-select-wrap" title="Simular Perfil de Acesso (Governança RBAC &amp; LGPD)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <select id="rbac-role-select" class="rbac-select" aria-label="Perfil de acesso RBAC" onchange="handleRBACChange(this.value)">
+              <option value="manager">Visão: Diretoria (Admin)</option>
+              <option value="central">Visão: Atendimento Central</option>
+            </select>
+          </div>
+
+          <div class="theme-switcher" role="radiogroup" aria-label="Seletor de tema da interface">
+            <button type="button" class="theme-opt active" role="radio" aria-checked="true" data-theme-opt="dark" onclick="setThemePreference('dark')" title="Modo Escuro (Padrão)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span class="theme-opt-label">Escuro</span>
+            </button>
+            <button type="button" class="theme-opt" role="radio" aria-checked="false" data-theme-opt="light" onclick="setThemePreference('light')" title="Modo Claro">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <span class="theme-opt-label">Claro</span>
+            </button>
+          </div>
+
+          <button class="btn btn-ghost btn-sm" onclick="toggleDemoTour()" title="Roteiro Guiado de Apresentação (6 Passos)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <span class="btn-label-hide-xs">Roteiro Demo</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="seedDemo()" title="Popular dados de demonstração">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+            <span class="btn-label-hide-xs">Popular Demo</span>
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="loadAll(true)" title="Sincronizar indicadores">
+            <svg id="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><polyline points="21 3 21 8 16 8"/></svg>
+            <span class="btn-label-hide-xs">Atualizar</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div id="rbac-banner-slot"></div>
+
+        <!-- 1. VISÃO GERAL -->
+        <section id="mod-overview" class="module-panel active">
+          <div class="kpi-grid" id="overview-kpis">
+            <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+          </div>
+
+          <div class="grid-overview-main">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2>Diagnóstico de Saneamento Cadastral</h2>
+                  <p>Distribuição determinística da base de telefones e conflitos detectados</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="navigateTo('sanitization')">Abrir Saneamento</button>
+              </div>
+              <div id="chart-sanitization"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2>Funil de Conversão &amp; Atendimento SDR</h2>
+                  <p>Progressão de oportunidades da recepção idempotente até a venda atribuída</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="navigateTo('sdr')">Central SDR</button>
+              </div>
+              <div id="chart-funnel"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2>Alertas &amp; Pendências Prioritárias</h2>
+                  <p>Conflitos de propriedade e transbordos humanos exigindo ação imediata</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="navigateTo('reviews')">Ver Fila Completa</button>
+              </div>
+              <div id="overview-alerts" class="alert-list"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2>Atividades Recentes da Operação</h2>
+                  <p>Últimos eventos auditados no motor de governança e WhatsApp Business</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="navigateTo('audit')">Auditoria Completa</button>
+              </div>
+              <div id="overview-activities" class="activity-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SANEAMENTO & CADASTROS -->
+        <section id="mod-sanitization" class="module-panel">
+          <div class="quality-strip" id="sanitization-quality-strip"></div>
+
+          <div class="toolbar">
+            <div class="subtabs" style="margin-bottom:0;">
+              <button class="subtab-btn active" onclick="switchSanSubtab('records', this)">Base Saneada</button>
+              <button class="subtab-btn" onclick="switchSanSubtab('import', this)">Importação &amp; Mapeamento CSV</button>
+              <button class="subtab-btn" onclick="switchSanSubtab('rcas', this)">RCAs (Representantes)</button>
+              <button class="subtab-btn" onclick="switchSanSubtab('centrals', this)">Centrais Legítimas</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" onclick="openModal('modal-central')">+ Central Legítima</button>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('modal-rca')">+ Novo RCA</button>
+              <button class="btn btn-primary btn-sm" onclick="openModal('modal-contact')">+ Sanear Contato</button>
+            </div>
+          </div>
+
+          <!-- Subtab: Base Saneada -->
+          <div id="san-sub-records" class="san-subpanel">
+            <div class="glass-card">
+              <div class="toolbar">
+                <div class="toolbar-filters">
+                  <input id="san-search" class="search-input" placeholder="Pesquisar empresa, CNPJ, contato ou telefone..." oninput="renderSanitizedTable()" />
+                  <select id="san-cls-filter" onchange="renderSanitizedTable()">
+                    <option value="">Todas as classificações</option>
+                    <option value="valid_unique">Válido Único</option>
+                    <option value="legitimate_central">Central Legítima</option>
+                    <option value="ambiguous_shared_phone">Conflito entre Empresas</option>
+                    <option value="duplicate_same_company">Duplicado Mesma Empresa</option>
+                    <option value="rca_phone">Colisão Telefone de RCA</option>
+                    <option value="invalid">Telefone Inválido</option>
+                  </select>
+                  <select id="san-valid-filter" onchange="renderSanitizedTable()">
+                    <option value="">Validade: Todos</option>
+                    <option value="1">Somente Válidos E.164</option>
+                    <option value="0">Somente Inválidos</option>
+                  </select>
+                </div>
+                <span id="san-count-label" class="badge badge-neutral">0 registros</span>
+              </div>
+              <div id="san-records-table"></div>
+            </div>
+          </div>
+
+          <!-- Subtab: Importação & Mapeamento CSV -->
+          <div id="san-sub-import" class="san-subpanel" style="display:none;">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2>Importador CRM-Agnóstico com Mapeamento de Colunas</h2>
+                  <p>Carregue planilhas ou exportações de qualquer CRM (HubSpot, Pipedrive, RD Station, Salesforce, ERP) e associe as colunas aos campos do LUX</p>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-secondary btn-sm" onclick="loadSampleCSVForMapper()">Carregar CSV de Exemplo</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <div class="dropzone" id="csv-dropzone" onclick="document.getElementById('csv-file-input').click()">
+                    <input type="file" id="csv-file-input" accept=".csv,.txt" style="display:none;" onchange="handleCSVFileSelect(event)" />
+                    <div style="font-weight:700; color:var(--accent-bright); margin-bottom:4px;">Clique para selecionar arquivo .CSV ou arraste aqui</div>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">Suporta separadores por vírgula (,) ou ponto-e-vírgula (;) em UTF-8</div>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="field-label">Ou cole o conteúdo CSV diretamente:</span>
+                  <textarea id="csv-raw-textarea" placeholder="razao_social,cnpj,comprador,celular,cod_rep,aceite_wa&#10;..." oninput="parseCSVForMapping()"></textarea>
+                </div>
+              </div>
+
+              <div id="csv-mapper-workspace" style="display:none; margin-top:16px;">
+                <div class="card-header" style="margin-bottom:8px;">
+                  <div class="card-title-group">
+                    <h3>1. Mapeamento de Colunas Detectadas</h3>
+                    <p>Associe cada campo do LUX à coluna correspondente do seu arquivo</p>
+                  </div>
+                  <span id="csv-rows-detected" class="badge badge-info">0 linhas</span>
+                </div>
+                <div id="csv-mapper-grid" class="mapper-grid"></div>
+
+                <div class="card-header" style="margin: 16px 0 8px;">
+                  <div class="card-title-group">
+                    <h3>2. Pré-visualização dos Registros Mapeados</h3>
+                    <p>Confira como os primeiros registros serão enviados ao motor determinístico de saneamento</p>
+                  </div>
+                  <button class="btn btn-primary" onclick="executeMappedCSVImport()">
+                    Executar Saneamento em Lote
+                  </button>
+                </div>
+                <div id="csv-preview-table"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab: RCAs -->
+          <div id="san-sub-rcas" class="san-subpanel" style="display:none;">
+            <div class="glass-card">
+              <div class="toolbar">
+                <div class="toolbar-filters">
+                  <input id="rca-search" class="search-input" placeholder="Buscar RCA por código, nome ou região..." oninput="renderRCAsTable()" />
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="openModal('modal-rca')">+ Cadastrar RCA</button>
+              </div>
+              <div id="rcas-table-wrap"></div>
+            </div>
+          </div>
+
+          <!-- Subtab: Centrais Legítimas -->
+          <div id="san-sub-centrals" class="san-subpanel" style="display:none;">
+            <div class="glass-card">
+              <div class="toolbar">
+                <div class="toolbar-filters">
+                  <input id="central-search" class="search-input" placeholder="Buscar central por rótulo, telefone ou evidência..." oninput="renderCentralsTable()" />
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="openModal('modal-central')">+ Cadastrar Central</button>
+              </div>
+              <div id="centrals-table-wrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. FILA DE REVISÃO -->
+        <section id="mod-reviews" class="module-panel">
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="toolbar" style="margin-bottom:0;">
+              <div class="toolbar-filters">
+                <div class="subtabs" style="margin-bottom:0;">
+                  <button class="subtab-btn active" data-revstatus="pending" onclick="setReviewStatusFilter('pending', this)">Pendentes</button>
+                  <button class="subtab-btn" data-revstatus="resolved" onclick="setReviewStatusFilter('resolved', this)">Histórico de Resolução</button>
+                  <button class="subtab-btn" data-revstatus="all" onclick="setReviewStatusFilter('all', this)">Todos</button>
+                </div>
+                <select id="rev-severity-filter" onchange="renderReviewsList()">
+                  <option value="">Severidade: Todas</option>
+                  <option value="high">Alta (Conflito / RCA)</option>
+                  <option value="medium">Média (Duplicidade)</option>
+                  <option value="low">Baixa (Telefone Inválido)</option>
+                </select>
+                <select id="rev-type-filter" onchange="renderReviewsList()">
+                  <option value="">Tipo de Caso: Todos</option>
+                  <option value="ambiguous_phone_conflict">Conflito entre Empresas</option>
+                  <option value="rca_phone_collision">Colisão com Telefone RCA</option>
+                  <option value="duplicate_contact">Duplicidade Mesma Empresa</option>
+                  <option value="invalid_phone">Telefone Inválido</option>
+                </select>
+                <input id="rev-search" class="search-input" placeholder="Filtrar casos..." oninput="renderReviewsList()" />
+              </div>
+              <span id="rev-count-badge" class="badge badge-neutral">0 casos</span>
+            </div>
+          </div>
+
+          <div id="reviews-comparison-container"></div>
+        </section>
+
+        <!-- 4. CONTATOS & PROPRIEDADE -->
+        <section id="mod-contacts" class="module-panel">
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2>Gestão de Carteira, Propriedade &amp; Visão 360º</h2>
+                <p>Clique em qualquer contato para inspecionar vínculos empresariais, linha do tempo, evidências e transferir carteira RCA</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openModal('modal-contact')">+ Novo Contato</button>
+            </div>
+
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <input id="contacts-search" class="search-input" placeholder="Buscar por contato, empresa, CNPJ ou telefone..." oninput="renderContactsModule()" />
+                <select id="contacts-owner-filter" onchange="renderContactsModule()">
+                  <option value="">Carteira: Todos</option>
+                  <option value="assigned">Com RCA Responsável</option>
+                  <option value="unassigned">Sem Carteira Definida</option>
+                </select>
+                <select id="contacts-wa-filter" onchange="renderContactsModule()">
+                  <option value="">WhatsApp: Todos</option>
+                  <option value="opt_in">Opt-In Ativo</option>
+                  <option value="no_opt_in">Sem Opt-In</option>
+                  <option value="opt_out">Bloqueado (Opt-Out)</option>
+                </select>
+                <select id="contacts-rca-select-filter" onchange="renderContactsModule()">
+                  <option value="">Todos os RCAs</option>
+                </select>
+              </div>
+              <span id="contacts-total-pill" class="badge badge-neutral">0 contatos</span>
+            </div>
+
+            <div id="contacts-table-container"></div>
+          </div>
+        </section>
+
+        <!-- 5. SDR, WHATSAPP & VENDAS -->
+        <section id="mod-sdr" class="module-panel">
+          <div class="toolbar">
+            <div class="subtabs" style="margin-bottom:0;">
+              <button class="subtab-btn active" onclick="switchSDRSubtab('inbox', this)">Central de Conversas &amp; Dossiê</button>
+              <button class="subtab-btn" onclick="switchSDRSubtab('sales', this)">Vendas &amp; Split SLA (3 Papéis)</button>
+              <button class="subtab-btn" onclick="switchSDRSubtab('finops', this)">FinOps WhatsApp &amp; Templates Oficiais</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" onclick="openModal('modal-template')">+ Template Oficial</button>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('modal-sale')">+ Atribuir Venda</button>
+              <button class="btn btn-primary btn-sm" onclick="openModal('modal-lead')">+ Simular Entrada de Lead</button>
+            </div>
+          </div>
+
+          <!-- Subtab: Omnichannel Conversation Center -->
+          <div id="sdr-sub-inbox">
+            <div class="sdr-workspace">
+              <!-- Left: Leads Queue -->
+              <div class="sdr-leads-col">
+                <div class="col-header">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <strong style="font-size:0.88rem;">Fila de Oportunidades</strong>
+                    <span id="sdr-queue-count" class="badge badge-info">0</span>
+                  </div>
+                  <input id="sdr-lead-search" placeholder="Filtrar lead ou telefone..." style="width:100%; margin-bottom:8px;" oninput="renderSDRLeadList()" />
+                  <select id="sdr-status-filter" style="width:100%;" onchange="renderSDRLeadList()">
+                    <option value="">Todos os Status</option>
+                    <option value="qualified_and_distributed">Qualificados &amp; Distribuídos</option>
+                    <option value="distributed">Distribuídos (Em Qualificação)</option>
+                    <option value="handoff">Transbordo / Atendimento Humano</option>
+                    <option value="converted">Convertidos em Venda</option>
+                  </select>
+                </div>
+                <div id="sdr-lead-list" class="lead-thread-list"></div>
+              </div>
+
+              <!-- Center: Active Conversation -->
+              <div class="sdr-chat-col" id="sdr-chat-panel"></div>
+
+              <!-- Right: Qualification, Handoff & Attribution Inspector -->
+              <div class="sdr-inspector-col" id="sdr-inspector-panel"></div>
+            </div>
+          </div>
+
+          <!-- Subtab: Sales & Commissions -->
+          <div id="sdr-sub-sales" style="display:none;">
+            <div class="kpi-grid" id="sales-kpis"></div>
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2>Vendas Convertidas, Governança dos 3 Papéis &amp; Split de SLA</h2>
+                  <p>Separação auditável entre Carteira RCA, SDR e Fechamento — com proteção de comissão compartilhada em casos de resgate por SLA expirado</p>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="openModal('modal-sale')">+ Registrar Nova Venda</button>
+              </div>
+              <div id="sales-table-container"></div>
+            </div>
+          </div>
+
+          <!-- Subtab: FinOps WhatsApp & Approved Templates -->
+          <div id="sdr-sub-finops" style="display:none;">
+            <div class="kpi-grid" id="finops-kpis"></div>
+
+            <div class="grid-2">
+              <div class="glass-card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h2>Simulador de Custos Meta Cloud API (Tabela Vigente BR)</h2>
+                    <p>Projeção mensal por categoria oficial sem assumir gratuidade na janela de 24 horas</p>
+                  </div>
+                  <span class="badge badge-info">Mercado: BR</span>
+                </div>
+                <div class="form-grid">
+                  <div class="field"><span class="field-label">Utility (R$ 0,05 / msg)</span><input id="sim-vol-utility" type="number" min="0" value="1200" oninput="recalcFinOpsSimulator()" /></div>
+                  <div class="field"><span class="field-label">Service (R$ 0,16 / msg)</span><input id="sim-vol-service" type="number" min="0" value="800" oninput="recalcFinOpsSimulator()" /></div>
+                  <div class="field"><span class="field-label">Authentication (R$ 0,18 / msg)</span><input id="sim-vol-auth" type="number" min="0" value="150" oninput="recalcFinOpsSimulator()" /></div>
+                  <div class="field"><span class="field-label">Marketing (R$ 0,34 / msg)</span><input id="sim-vol-mkt" type="number" min="0" value="400" oninput="recalcFinOpsSimulator()" /></div>
+                </div>
+                <div class="callout-success" style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-size:0.78rem; color:var(--text-secondary);">Custo Mensal Projetado (2.550 disparos oficiais):</div>
+                    <div id="sim-vol-breakdown" style="font-size:0.73rem; color:var(--text-muted);">Utility + Service + Auth + Marketing</div>
+                  </div>
+                  <strong id="sim-projected-brl" class="text-success" style="font-size:1.25rem;">R$ 351,00</strong>
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h2>Governança Orçamentária (Teto Mensal / Hard-Cap)</h2>
+                    <p>Trava preventiva contra estouro de verba em disparos automatizados da marca piloto</p>
+                  </div>
+                </div>
+                <form onsubmit="submitFinOpsBudget(event)">
+                  <div class="form-grid">
+                    <div class="field"><span class="field-label">Teto Mensal Autorizado (R$) *</span><input id="fb-budget" type="number" step="10" min="1" required value="1500" /></div>
+                    <div class="field"><span class="field-label">Alerta Preventivo (%) *</span><input id="fb-threshold" type="number" min="10" max="100" required value="80" /></div>
+                  </div>
+                  <div style="margin:12px 0;">
+                    <label class="checkbox-row">
+                      <input type="checkbox" id="fb-hardcap" checked />
+                      <span>Bloquear automaticamente envios caso o teto mensal seja atingido (Hard-Cap)</span>
+                    </label>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Salvar Política FinOps</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2>Catálogo de Templates Corporativos Homologados (WABA)</h2>
+                  <p>Templates aprovados com botões interativos nativos e detector preventivo contra reclassificação para Marketing</p>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="openModal('modal-template')">+ Homologar Template</button>
+              </div>
+              <div id="finops-templates-grid" class="template-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. AUDITORIA -->
+        <section id="mod-audit" class="module-panel">
+          <div class="toolbar">
+            <div class="subtabs" style="margin-bottom:0;">
+              <button class="subtab-btn active" onclick="switchAuditSubtab('operations', this)">Histórico Geral de Operações</button>
+              <button class="subtab-btn" onclick="switchAuditSubtab('ownership', this)">Alterações de Propriedade (Carteira RCA)</button>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="exportAuditReport('csv')">Exportar CSV</button>
+              <button class="btn btn-secondary btn-sm" onclick="exportAuditReport('json')">Exportar JSON</button>
+            </div>
+          </div>
+
+          <div id="audit-sub-operations">
+            <div class="glass-card">
+              <div class="toolbar">
+                <div class="toolbar-filters">
+                  <input id="audit-q" class="search-input" placeholder="Buscar em detalhes, ação ou entidade..." oninput="applyAuditFiltersDebounced()" />
+                  <input id="audit-actor" placeholder="Usuário / Ator (ex: demo_seed)" style="width:185px;" oninput="applyAuditFiltersDebounced()" />
+                  <select id="audit-entity" onchange="fetchFilteredAudit()">
+                    <option value="">Entidade: Todas</option>
+                    <option value="contact">Contato</option>
+                    <option value="review_queue">Fila de Revisão</option>
+                    <option value="lead">Lead SDR</option>
+                    <option value="whatsapp_message">WhatsApp</option>
+                    <option value="sales_attribution">Venda / Comissão</option>
+                    <option value="rca">RCA</option>
+                  </select>
+                  <input type="date" id="audit-from" onchange="fetchFilteredAudit()" title="Data inicial" />
+                  <input type="date" id="audit-to" onchange="fetchFilteredAudit()" title="Data final" />
+                  <button class="btn btn-ghost btn-sm" onclick="resetAuditFilters()">Limpar</button>
+                </div>
+                <span id="audit-count-badge" class="badge badge-neutral">0 eventos</span>
+              </div>
+              <div id="audit-table-container"></div>
+            </div>
+          </div>
+
+          <div id="audit-sub-ownership" style="display:none;">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2>Trilha Imutável de Alterações de Propriedade</h2>
+                  <p>Registro completo de todas as atribuições iniciais e transferências manuais de carteira RCA com decisor e justificativa</p>
+                </div>
+              </div>
+              <div id="ownership-history-table-container"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER: VISÃO 360º DO CONTATO -->
+  <div id="drawer-360" class="drawer-backdrop" onclick="if(event.target===this)closeDrawer360()">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="avatar-circle" id="d360-avatar">--</div>
+          <div>
+            <h2 id="d360-name" style="margin:0; font-size:1.08rem;">Contato</h2>
+            <div id="d360-sub" style="font-size:0.78rem; color:var(--text-muted);"></div>
+          </div>
+        </div>
+        <button class="icon-btn" onclick="closeDrawer360()" title="Fechar">✕</button>
+      </div>
+      <div class="drawer-body" id="d360-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVO CONTATO UNITÁRIO -->
+  <div id="modal-contact" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-contact')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Ingerir &amp; Sanear Contato</h2>
+        <button class="icon-btn" onclick="closeModal('modal-contact')">✕</button>
+      </div>
+      <form onsubmit="submitSingleContact(event)">
+        <div class="form-grid">
+          <div class="field"><span class="field-label">Empresa Cliente *</span><input id="mc-company" required placeholder="Ex: Alfa Distribuidora Ltda" /></div>
+          <div class="field"><span class="field-label">CNPJ</span><input id="mc-cnpj" placeholder="00.000.000/0001-00" /></div>
+          <div class="field"><span class="field-label">Marca</span><input id="mc-brand" value="MarcaPiloto" required /></div>
+          <div class="field"><span class="field-label">Nome do Contato *</span><input id="mc-name" required placeholder="Nome completo" /></div>
+          <div class="field"><span class="field-label">Cargo / Departamento</span><input id="mc-role" placeholder="Ex: Compras" /></div>
+          <div class="field"><span class="field-label">E-mail</span><input id="mc-email" type="email" placeholder="contato@empresa.com.br" /></div>
+          <div class="field"><span class="field-label">Telefone *</span><input id="mc-phone" required placeholder="(11) 97777-2222" /></div>
+          <div class="field"><span class="field-label">Código RCA (Opcional)</span><input id="mc-rca" placeholder="Ex: RCA-01" /></div>
+        </div>
+        <div style="margin-top:14px;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="mc-optin" checked />
+            <span>Contato possui autorização explícita (Opt-In) para WhatsApp Business</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('modal-contact')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Executar Saneamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVO RCA -->
+  <div id="modal-rca" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-rca')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Cadastrar Representante Comercial (RCA)</h2>
+        <button class="icon-btn" onclick="closeModal('modal-rca')">✕</button>
+      </div>
+      <form onsubmit="submitRCAForm(event)">
+        <div class="form-grid">
+          <div class="field"><span class="field-label">Código Único *</span><input id="mrca-code" required placeholder="RCA-04" /></div>
+          <div class="field"><span class="field-label">Nome Completo *</span><input id="mrca-name" required placeholder="Nome do Representante" /></div>
+          <div class="field"><span class="field-label">E-mail</span><input id="mrca-email" type="email" placeholder="rca@empresa.com.br" /></div>
+          <div class="field"><span class="field-label">Região / Praça</span><input id="mrca-region" placeholder="Ex: Interior SP / MG" /></div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <span class="field-label">Telefones do RCA (separados por vírgula para detecção anti-colisão)</span>
+          <input id="mrca-phones" placeholder="(11) 98888-1111, (11) 97777-0000" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('modal-rca')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar RCA</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVA CENTRAL LEGÍTIMA -->
+  <div id="modal-central" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-central')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Homologar Central Telefônica Legítima</h2>
+        <button class="icon-btn" onclick="closeModal('modal-central')">✕</button>
+      </div>
+      <form onsubmit="submitCentralForm(event)">
+        <div class="form-grid">
+          <div class="field"><span class="field-label">Identificação da Central *</span><input id="mcen-label" required placeholder="Ex: PABX Matriz Grupo Alfa" /></div>
+          <div class="field"><span class="field-label">Telefone Fixo / Tronco *</span><input id="mcen-phone" required placeholder="(11) 3000-4000" /></div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <span class="field-label">Fonte de Evidência / Documento Comprobatório *</span>
+          <input id="mcen-evidence" required placeholder="Ex: Contrato social / Site oficial verificado" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('modal-central')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Homologar Central</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RESOLVER CASO DA FILA DE REVISÃO -->
+  <div id="modal-resolve" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-resolve')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="mres-title">Decisão de Governança Cadastral</h2>
+        <button class="icon-btn" onclick="closeModal('modal-resolve')">✕</button>
+      </div>
+      <form onsubmit="submitReviewDecision(event)">
+        <input type="hidden" id="mres-id" />
+        <div class="form-grid">
+          <div class="field">
+            <span class="field-label">Decisão Operacional *</span>
+            <select id="mres-action" onchange="toggleResolveRCAField()">
+              <option value="assign_rca">Atribuir Propriedade a um RCA</option>
+              <option value="mark_shared_central">Homologar como Central Compartilhada Legítima</option>
+              <option value="keep_separate">Manter Registros Separados (Empresas Distintas)</option>
+              <option value="confirm_same_contact">Confirmar Mesmo Contato (Duplicidade Confirmada)</option>
+              <option value="mark_invalid_phone">Confirmar Telefone Inválido / Descartar Número</option>
+            </select>
+          </div>
+          <div class="field" id="mres-rca-wrap">
+            <span class="field-label">RCA Responsável *</span>
+            <select id="mres-rca-id"></select>
+          </div>
+          <div class="field">
+            <span class="field-label">Operador / Gestor Responsável *</span>
+            <input id="mres-by" required value="gestor_governanca" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <span class="field-label">Justificativa &amp; Evidência Auditável *</span>
+          <textarea id="mres-note" required placeholder="Registre a evidência verificada para preservar a trilha de auditoria..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('modal-resolve')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Registrar Decisão Imutável</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TRANSFERIR CARTEIRA RCA (360º) -->
+  <div id="modal-transfer-rca" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-transfer-rca')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Transferir / Atribuir Carteira RCA</h2>
+        <button class="icon-btn" onclick="closeModal('modal-transfer-rca')">✕</button>
+      </div>
+      <form onsubmit="submitTransferRCA(event)">
+        <input type="hidden" id="mtr-contact-id" />
+        <div class="form-grid">
+          <div class="field">
+            <span class="field-label">Novo RCA Proprietário</span>
+            <select id="mtr-rca-id"></select>
+          </div>
+          <div class="field">
+            <span class="field-label">Aprovado por *</span>
+            <input id="mtr-by" required value="diretoria_comercial" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <span class="field-label">Motivo da Alteração de Carteira *</span>
+          <textarea id="mtr-reason" required placeholder="Ex: Reorganização territorial / Solicitação formal documentada..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('modal-transfer-rca')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar Transferência</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SIMULAR ENTRADA IDEMPOTENTE DE LEAD -->
+  <div id="modal-lead" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-lead')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Receber Oportunidade (Webhook Idempotente)</h2>
+        <button class="icon-btn" onclick="closeModal('modal-lead')">✕</button>
+      </div>
+      <form onsubmit="submitLeadForm(event)">
+        <div class="form-grid">
+          <div class="field">
+            <span class="field-label">Idempotency Key *</span>
+            <div style="display:flex; gap:6px;">
+              <input id="ml-idem" required style="flex:1;" value="evt-lead-100" />
+              <button type="button" class="btn btn-secondary btn-sm" onclick="generateIdemKey()">Gerar</button>
+            </div>
+          </div>
+          <div class="field"><span class="field-label">Marca Piloto *</span><input id="ml-brand" required value="MarcaPiloto" /></div>
+          <div class="field"><span class="field-label">Canal de Origem *</span><input id="ml-source" required value="whatsapp_inbound" /></div>
+          <div class="field"><span class="field-label">Nome do Lead *</span><input id="ml-name" required placeholder="Ex: Eduardo Comprador" /></div>
+          <div class="field"><span class="field-label">Telefone *</span><input id="ml-phone" required placeholder="(11) 97777-2222" /></div>
+          <div class="field"><span class="field-label">CNPJ (Opcional)</span><input id="ml-cnpj" placeholder="00.000.000/0001-00" /></div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <span class="field-label">Mensagem Inicial Recebida</span>
+          <textarea id="ml-msg" placeholder="Ex: Olá, gostaria de um orçamento para 200 unidades (ou digite 'quero atendente humano' para testar transbordo)"></textarea>
+        </div>
+        <div style="margin-top:12px;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="ml-optin" checked />
+            <span>Opt-In confirmado na origem</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('modal-lead')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Processar no Pipeline SDR</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTRAR VENDA & ATRIBUIÇÃO (3 PAPÉIS) -->
+  <div id="modal-sale" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-sale')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Converter Venda &amp; Atribuir Comissão (3 Papéis)</h2>
+        <button class="icon-btn" onclick="closeModal('modal-sale')">✕</button>
+      </div>
+      <form onsubmit="submitSaleForm(event)">
+        <div class="form-grid">
+          <div class="field">
+            <span class="field-label">Lead / Oportunidade *</span>
+            <select id="msale-lead-id" required onchange="syncSaleDefaultRCA()"></select>
+          </div>
+          <div class="field">
+            <span class="field-label">1. Proprietário do Relacionamento (RCA Carteira)</span>
+            <select id="msale-rca-id"></select>
+          </div>
+          <div class="field">
+            <span class="field-label">2. Responsável pela Oportunidade (SDR) *</span>
+            <input id="msale-opp-owner" required value="sdr_ai_pilot" />
+          </div>
+          <div class="field">
+            <span class="field-label">3. Responsável pelo Fechamento da Venda *</span>
+            <input id="msale-sale-owner" required value="executivo_fechamento_01" />
+          </div>
+          <div class="field">
+            <span class="field-label">Valor Faturado (R$) *</span>
+            <input id="msale-amount" type="number" step="0.01" min="1" required value="12500.00" oninput="updateSaleCommissionPreview()" />
+          </div>
+          <div class="field">
+            <span class="field-label">Alíquota de Comissão (%) *</span>
+            <input id="msale-rate-pct" type="number" step="0.1" min="0" max="100" required value="5.0" oninput="updateSaleCommissionPreview()" />
+          </div>
+          <div class="field">
+            <span class="field-label">Política de Split (SLA) *</span>
+            <select id="msale-split-mode" onchange="updateSaleCommissionPreview()">
+              <option value="auto">Automático conforme SLA do Lead</option>
+              <option value="standard_100_rca">100% Carteira RCA Original</option>
+              <option value="sla_shared_split">Split Resgate SLA (60% RCA / 40% Central)</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="field-label">% Carteira RCA no Split</span>
+            <input id="msale-rca-share" type="number" min="0" max="100" step="5" value="60" oninput="updateSaleCommissionPreview()" />
+          </div>
+        </div>
+        <div class="callout-success" style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <span style="font-size:0.82rem; color:var(--text-secondary);">Comissão Total Auditável:</span>
+            <div id="msale-split-detail" style="font-size:0.74rem; color:var(--text-muted);">100% Carteira RCA</div>
+          </div>
+          <strong id="msale-preview" class="text-success" style="font-size:1.1rem;">R$ 625,00</strong>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('modal-sale')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar Conversão &amp; Comissão</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: HOMOLOGAR TEMPLATE WHATSAPP OFICIAL -->
+  <div id="modal-template" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-template')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Homologar Template Corporativo (WhatsApp Cloud API)</h2>
+        <button class="icon-btn" onclick="closeModal('modal-template')">✕</button>
+      </div>
+      <form onsubmit="submitTemplateForm(event)">
+        <div class="form-grid">
+          <div class="field"><span class="field-label">Identificador (Slug) *</span><input id="mtpl-name" required placeholder="confirmacao_cotacao_v1" /></div>
+          <div class="field"><span class="field-label">Marca Corporativa *</span><input id="mtpl-brand" required value="MarcaPiloto" /></div>
+          <div class="field">
+            <span class="field-label">Categoria Oficial Meta *</span>
+            <select id="mtpl-category">
+              <option value="UTILITY">UTILITY (R$ 0,05 — Transacional/Atendimento)</option>
+              <option value="AUTHENTICATION">AUTHENTICATION (R$ 0,18 — Código/Verificação)</option>
+              <option value="MARKETING">MARKETING (R$ 0,34 — Campanha/Oferta)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <span class="field-label">Corpo Oficial da Mensagem (use {{1}}, {{2}} para variáveis) *</span>
+          <textarea id="mtpl-body" required placeholder="Olá {{1}}! Sua solicitação de cotação #{{2}} foi recebida pela nossa equipe."></textarea>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <span class="field-label">Botões Interativos de Resposta Rápida (separados por vírgula)</span>
+          <input id="mtpl-replies" placeholder="Confirmar Pedido, Falar com RCA, Suporte" value="Ver Cotação, Falar com Representante" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('modal-template')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Homologar no Catálogo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE DEMO TOUR WIDGET -->
+  <aside id="tour-widget" class="tour-widget" aria-label="Roteiro guiado de apresentação">
+    <div class="tour-header">
+      <span id="tour-step-badge" class="tour-step-pill">Passo 1 de 6</span>
+      <button class="icon-btn" style="width:28px;height:28px;" onclick="closeDemoTour()" title="Fechar Roteiro">✕</button>
+    </div>
+    <h3 id="tour-title" class="tour-title"></h3>
+    <p id="tour-desc" class="tour-desc"></p>
+    <div id="tour-pitch" class="tour-pitch"></div>
+    <div id="tour-action-row" style="margin-bottom:10px;"></div>
+    <div class="tour-footer">
+      <button type="button" class="btn btn-ghost btn-sm" id="tour-prev-btn" onclick="prevTourStep()">← Anterior</button>
+      <div style="display:flex; gap:6px;">
+        <a href="/apresentacao" class="btn btn-ghost btn-sm" style="text-decoration:none;">Resumo Produto</a>
+        <button type="button" class="btn btn-primary btn-sm" id="tour-next-btn" onclick="nextTourStep()">Próximo →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

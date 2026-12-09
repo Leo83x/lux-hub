@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUX HUB by Strata Intelligence — Governança Cadastral, RCAs &amp; SDR</title>
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('lux_theme_preference') || 'dark';
+        var resolved = pref === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-pref', resolved);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    :root {
+      --p-blue: #3b82f6;
+      --p-cyan: #06b6d4;
+      --p-violet: #8b5cf6;
+      --p-emerald: #10b981;
+      --p-amber: #f59e0b;
+      --p-rose: #f43f5e;
+    }
+
+    .lp-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Sticky Top Nav */
+    .lp-nav {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      margin-bottom: 28px;
+      background: var(--surface-topbar);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .lp-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    /* 01. HERO */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 36px;
+      align-items: center;
+      padding: 26px 0 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16));
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: var(--accent-bright);
+    }
+
+    .hero-h1 {
+      font-size: clamp(2rem, 3.6vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 16px 0 14px;
+      color: var(--text-primary);
+    }
+
+    .grad-text {
+      background: linear-gradient(95deg, #60a5fa 0%, #22d3ee 48%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-theme="light"] .grad-text {
+      background: linear-gradient(95deg, #1d4ed8 0%, #0284c7 50%, #6d28d9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      margin: 0 0 24px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 3D Perspective Product Stage */
+    .hero-stage {
+      position: relative;
+      perspective: 1100px;
+      padding: 18px 8px;
+    }
+
+    .stage-glow {
+      position: absolute;
+      inset: 10% 8%;
+      background: radial-gradient(circle at 35% 35%, rgba(59, 130, 246, 0.28), transparent 55%),
+                  radial-gradient(circle at 75% 65%, rgba(139, 92, 246, 0.24), transparent 55%);
+      filter: blur(36px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .dash-mockup {
+      position: relative;
+      z-index: 1;
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 28px 60px -15px rgba(2, 6, 23, 0.65), var(--highlight-top);
+      transform: rotateY(-7deg) rotateX(4deg);
+      transition: transform 0.35s ease;
+    }
+
+    .dash-mockup:hover {
+      transform: rotateY(-2deg) rotateX(1deg);
+    }
+
+    .mock-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .mock-dots { display: flex; gap: 5px; }
+    .mock-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+
+    .mock-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mock-kpi {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .mock-kpi-v { font-size: 1.05rem; font-weight: 800; margin-top: 2px; }
+
+    .mock-flow-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mock-panel {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 0.75rem;
+    }
+
+    .float-chip {
+      position: absolute;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--surface-modal);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-modal);
+      font-size: 0.75rem;
+      font-weight: 700;
+      animation: floatY 4.5s ease-in-out infinite;
+    }
+
+    .float-chip.c1 { top: -4px; right: 12px; color: var(--success-text); border-color: var(--success-border); }
+    .float-chip.c2 { bottom: 6px; left: -10px; color: var(--purple-text); border-color: var(--purple-border); animation-delay: 1.5s; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Section Headers */
+    .sec-head {
+      margin: 56px 0 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sec-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--p-cyan);
+      margin-bottom: 4px;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      max-width: 460px;
+    }
+
+    /* 02. 4 Illustrated Problem Cards */
+    .prob-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .prob-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .prob-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .prob-visual {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.75rem;
+    }
+
+    .node-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mini-node {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.71rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+    }
+
+    /* 03. Animated Architecture Flow */
+    .arch-pipeline {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr 48px 1fr;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .arch-node {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arch-node::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .arch-node.n-cyan::before { background: linear-gradient(90deg, var(--p-blue), var(--p-cyan)); }
+    .arch-node.n-violet::before { background: linear-gradient(90deg, var(--p-cyan), var(--p-violet)); }
+    .arch-node.n-emerald::before { background: linear-gradient(90deg, var(--p-violet), var(--p-emerald)); }
+
+    .arch-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-line {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--p-blue), var(--p-cyan), var(--p-violet));
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -40%;
+      width: 40%; height: 100%;
+      background: #fff;
+      opacity: 0.75;
+      animation: flowPulse 1.8s linear infinite;
+    }
+
+    @keyframes flowPulse {
+      to { left: 110%; }
+    }
+
+    /* 04. Interactive Platform Showcase */
+    .showcase-shell {
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-glass);
+    }
+
+    .showcase-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 14px 18px;
+      background: var(--surface-col-header);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sc-tab {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sc-tab:hover { color: var(--text-primary); background: var(--accent-hover-bg); }
+    .sc-tab.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .showcase-body {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 310px;
+    }
+
+    .showcase-info {
+      padding: 24px;
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .showcase-preview {
+      padding: 22px;
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-frame {
+      width: 100%;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-glass);
+    }
+
+    /* 05. Timeline */
+    .timeline-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      position: relative;
+    }
+
+    .wave-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 18px;
+      position: relative;
+    }
+
+    .wave-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    /* 06. Closing Neon CTA */
+    .cta-banner {
+      margin-top: 52px;
+      padding: 38px 32px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.16), transparent 45%),
+        var(--surface-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .arch-pipeline, .showcase-body, .timeline-4 {
+        grid-template-columns: 1fr;
+      }
+      .arch-connector { display: none; }
+      .showcase-info { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .dash-mockup { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lp-wrap">
+    <!-- NAV -->
+    <header class="lp-nav">
+      <div class="lp-brand">
+        <div class="brand-logo">LX</div>
+        <div>
+          <div style="font-weight:700; font-size:1.05rem; letter-spacing:0.04em;">LUX HUB <span style="font-weight:500; color:var(--text-muted);">by Strata Intelligence</span></div>
+          <div style="font-size:0.73rem; color:var(--text-muted);">Governança Cadastral, RCAs &amp; SDR • Integrado a qualquer CRM</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div class="theme-switcher" role="radiogroup" aria-label="Tema">
+          <button type="button" class="theme-opt" data-theme-opt="dark" onclick="setPresTheme('dark')">Escuro</button>
+          <button type="button" class="theme-opt" data-theme-opt="light" onclick="setPresTheme('light')">Claro</button>
+        </div>
+        <a href="/?tour=1" class="btn btn-secondary btn-sm" style="text-decoration:none;">Tour Guiado</a>
+        <a href="/" class="btn btn-primary btn-sm" style="text-decoration:none;">Abrir Plataforma</a>
+      </div>
+    </header>
+
+    <!-- 01. ABERTURA (HERO) -->
+    <section class="hero-grid">
+      <div>
+        <span class="eyebrow">Strata Intelligence • Plataforma LUX HUB</span>
+        <h1 class="hero-h1">
+          Conecte dados, proteja carteiras de RCAs e <span class="grad-text">converta leads sem conflito.</span>
+        </h1>
+        <p class="hero-lead">
+          Camada inteligente integrável a qualquer CRM que saneia cadastros, blinda a propriedade comercial e opera SDR oficial na WhatsApp Cloud API.
+        </p>
+        <div class="hero-actions">
+          <a href="/?tour=1" class="btn btn-primary" style="text-decoration:none;">Iniciar Demonstração Guiada (6 Passos)</a>
+          <a href="/" class="btn btn-secondary" style="text-decoration:none;">Explorar Console Ao Vivo</a>
+        </div>
+        <div class="hero-pills">
+          <span class="badge badge-ok">Piloto 1 Marca</span>
+          <span class="badge badge-info">API Oficial Meta</span>
+          <span class="badge badge-purple">RBAC Diretoria / Central / RCA</span>
+          <span class="badge badge-warn">Split SLA 60/40</span>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="stage-glow"></div>
+        <div class="float-chip c1">● Anti-Colisão RCA Ativa</div>
+        <div class="float-chip c2">⚡ Split SLA: 60% RCA / 40% Central</div>
+
+        <div class="dash-mockup">
+          <div class="mock-topbar">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <span>LUX Operational Hub • Live</span>
+            <span class="badge badge-ok">Idempotente</span>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi">
+              <div style="font-size:0.68rem; color:var(--text-muted);">SAÚDE DA BASE</div>
+              <div class="mock-kpi-v" style="color:var(--p-cyan);">94%</div>
+            </div>
+            <div class="mock-kpi">
+              <div style="font-size:0.68rem; color:var(--text-muted);">CARTEIRA RCA</div>
+              <div class="mock-kpi-v" style="color:var(--p-emerald);">100%</div>
+            </div>
+            <div class="mock-kpi">
+              <div style="font-size:0.68rem; color:var(--text-muted);">ROI WHATSAPP</div>
+              <div class="mock-kpi-v" style="color:var(--p-violet);">14.2x</div>
+            </div>
+          </div>
+          <div class="mock-flow-row">
+            <div class="mock-panel">
+              <div style="font-weight:700; margin-bottom:6px; color:var(--accent-bright);">Revisão Lado a Lado</div>
+              <div class="node-row" style="margin-bottom:4px;"><span>Grupo Alfa</span><span class="badge badge-danger">VS</span><span>Beta SA</span></div>
+              <div style="font-size:0.7rem; color:var(--text-muted);">Mesmo telefone • Sem sobrescrita automática</div>
+            </div>
+            <div class="mock-panel">
+              <div style="font-weight:700; margin-bottom:6px; color:var(--p-emerald);">Dossiê SDR</div>
+              <div style="font-size:0.71rem; color:var(--text-secondary);">250 caixas • Urgência Alta</div>
+              <div style="font-size:0.7rem; color:var(--text-muted); margin-top:3px;">Utility R$ 0,05 • Cap OK</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. O PROBLEMA -->
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">02 · O Problema</div>
+        <h2>Por que CRMs e chatbots comuns falham aqui</h2>
+      </div>
+      <p>Quatro situações reais que travam a operação comercial com representantes.</p>
+    </div>
+
+    <section class="prob-grid">
+      <div class="prob-card">
+        <div class="prob-visual">
+          <div class="node-row">
+            <span class="mini-node">RCA-01</span>
+            <span style="color:var(--p-amber); font-weight:800;">⚡ Conflito</span>
+            <span class="mini-node">Central</span>
+          </div>
+          <div class="badge badge-warn" style="align-self:flex-start;">Solução: 3 Papéis Separados</div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 4px; font-size:0.96rem;">Conflito de Carteira</h3>
+          <p style="margin:0; font-size:0.81rem; color:var(--text-muted);">CRM com dono único apaga o RCA original quando a Central atende o lead.</p>
+        </div>
+      </div>
+
+      <div class="prob-card">
+        <div class="prob-visual">
+          <div class="node-row">
+            <span class="mini-node">CNPJ A</span>
+            <span class="badge badge-danger">Mesmo Tel</span>
+            <span class="mini-node">CNPJ B</span>
+          </div>
+          <div class="badge badge-purple" style="align-self:flex-start;">Solução: Fila Lado a Lado</div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 4px; font-size:0.96rem;">Telefones Compartilhados</h3>
+          <p style="margin:0; font-size:0.81rem; color:var(--text-muted);">Celular de RCA no cliente ou PABX misturam empresas na deduplicação automática.</p>
+        </div>
+      </div>
+
+      <div class="prob-card">
+        <div class="prob-visual">
+          <div class="node-row">
+            <span class="mini-node">Lead 2h+</span>
+            <span style="color:var(--p-cyan); font-weight:800;">→</span>
+            <span class="mini-node">Resgate</span>
+          </div>
+          <div class="badge badge-info" style="align-self:flex-start;">Solução: Split SLA 60/40</div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 4px; font-size:0.96rem;">Leads Sem Responsável</h3>
+          <p style="margin:0; font-size:0.81rem; color:var(--text-muted);">RCA na estrada atrasa retorno e a venda esfria sem resgate justo da Central.</p>
+        </div>
+      </div>
+
+      <div class="prob-card">
+        <div class="prob-visual">
+          <div class="node-row">
+            <span class="mini-node">Sem Opt-In</span>
+            <span style="color:var(--p-rose); font-weight:800;">✕</span>
+            <span class="mini-node">Cap Meta</span>
+          </div>
+          <div class="badge badge-ok" style="align-self:flex-start;">Solução: FinOps Cloud API</div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 4px; font-size:0.96rem;">Risco no WhatsApp</h3>
+          <p style="margin:0; font-size:0.81rem; color:var(--text-muted);">Disparos sem template ou regra de tarifa geram banimento e susto na fatura.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. COMO FUNCIONA -->
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">03 · Como Funciona</div>
+        <h2>Arquitetura CRM-Agnóstica em Fluxo Contínuo</h2>
+      </div>
+      <p>Inteligência que orbita o CRM atual via API, webhooks idempotentes ou CSV.</p>
+    </div>
+
+    <section class="arch-pipeline">
+      <div class="arch-node n-cyan">
+        <span class="badge badge-info" style="margin-bottom:10px;">01 · Data Intelligence</span>
+        <h3 style="margin:0 0 6px; font-size:1.05rem;">Saneamento Determinístico</h3>
+        <p style="margin:0; font-size:0.82rem; color:var(--text-muted);">Normaliza E.164, barra telefones de RCAs, homologa centrais e isola ambiguidades.</p>
+      </div>
+      <div class="arch-connector"><div class="flow-line"></div></div>
+      <div class="arch-node n-violet">
+        <span class="badge badge-purple" style="margin-bottom:10px;">02 · Relationship Governance</span>
+        <h3 style="margin:0 0 6px; font-size:1.05rem;">Propriedade &amp; RBAC</h3>
+        <p style="margin:0; font-size:0.82rem; color:var(--text-muted);">Separa Empresa, Contato e RCA com isolamento LGPD, SLA 60/40 e auditoria imutável.</p>
+      </div>
+      <div class="arch-connector"><div class="flow-line"></div></div>
+      <div class="arch-node n-emerald">
+        <span class="badge badge-ok" style="margin-bottom:10px;">03 · Intelligent SDR</span>
+        <h3 style="margin:0 0 6px; font-size:1.05rem;">WhatsApp Oficial &amp; FinOps</h3>
+        <p style="margin:0; font-size:0.82rem; color:var(--text-muted);">Qualifica com idempotência, gera Dossiê de Bastão e controla orçamento por categoria.</p>
+      </div>
+    </section>
+
+    <!-- 04. A PLATAFORMA (INTERACTIVE 6-MODULE SHOWCASE) -->
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">04 · A Plataforma</div>
+        <h2>Os 6 Módulos do LUX em Ação</h2>
+      </div>
+      <p>Explore a interface real de cada módulo antes de abrir o console completo.</p>
+    </div>
+
+    <section class="showcase-shell">
+      <div class="showcase-tabs" id="sc-tabs">
+        <button class="sc-tab active" onclick="showShowcase(0, this)">1. Visão Geral</button>
+        <button class="sc-tab" onclick="showShowcase(1, this)">2. Saneamento &amp; CSV</button>
+        <button class="sc-tab" onclick="showShowcase(2, this)">3. Revisão VS</button>
+        <button class="sc-tab" onclick="showShowcase(3, this)">4. Contatos 360º</button>
+        <button class="sc-tab" onclick="showShowcase(4, this)">5. SDR &amp; FinOps</button>
+        <button class="sc-tab" onclick="showShowcase(5, this)">6. Auditoria</button>
+      </div>
+      <div class="showcase-body">
+        <div class="showcase-info">
+          <div>
+            <span id="sc-badge" class="badge badge-info" style="margin-bottom:10px;">Módulo 01</span>
+            <h3 id="sc-title" style="margin:0 0 8px; font-size:1.15rem;"></h3>
+            <p id="sc-desc" style="margin:0; font-size:0.84rem; color:var(--text-secondary);"></p>
+          </div>
+          <a href="/?tour=1" class="btn btn-primary btn-sm" style="text-decoration:none; align-self:flex-start;">Testar no Console Ao Vivo →</a>
+        </div>
+        <div class="showcase-preview" id="sc-preview"></div>
+      </div>
+    </section>
+
+    <!-- 05. IMPLANTAÇÃO -->
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">05 · Implantação</div>
+        <h2>Jornada Segura em 4 Ondas</h2>
+      </div>
+      <p>Piloto controlado em 1 marca com ativos corporativos, sem ruptura operacional.</p>
+    </div>
+
+    <section class="timeline-4">
+      <div class="wave-card">
+        <div class="wave-dot" style="background:linear-gradient(135deg,#2563eb,#38bdf8);">1</div>
+        <h3 style="margin:0 0 4px; font-size:0.95rem;">Saneamento</h3>
+        <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">Importação mapeada e resolução humana das duplicidades.</p>
+      </div>
+      <div class="wave-card">
+        <div class="wave-dot" style="background:linear-gradient(135deg,#06b6d4,#6366f1);">2</div>
+        <h3 style="margin:0 0 4px; font-size:0.95rem;">Governança</h3>
+        <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">Regras de carteira RCA, RBAC da Central e split SLA.</p>
+      </div>
+      <div class="wave-card">
+        <div class="wave-dot" style="background:linear-gradient(135deg,#8b5cf6,#10b981);">3</div>
+        <h3 style="margin:0 0 4px; font-size:0.95rem;">Piloto SDR</h3>
+        <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">1 marca ativa na Meta Cloud API com FinOps.</p>
+      </div>
+      <div class="wave-card">
+        <div class="wave-dot" style="background:linear-gradient(135deg,#10b981,#059669);">4</div>
+        <h3 style="margin:0 0 4px; font-size:0.95rem;">Escala CRM</h3>
+        <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">Conector bidirecional e expansão para demais marcas.</p>
+      </div>
+    </section>
+
+    <!-- 06. ENCERRAMENTO -->
+    <section class="cta-banner">
+      <div>
+        <span class="eyebrow" style="margin-bottom:10px;">Strata Intelligence</span>
+        <h2 style="margin:0 0 6px; font-size:1.55rem;">Pronto para validar o LUX na prática?</h2>
+        <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">Acesse o protótipo navegável com dados reais de demonstração e roteiro guiado.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/?tour=1" class="btn btn-primary" style="text-decoration:none;">Iniciar Tour Guiado (6 Passos)</a>
+        <a href="/" class="btn btn-secondary" style="text-decoration:none;">Abrir Plataforma</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SHOWCASE_DATA = [
+      {
+        badge: 'Módulo 01 • Visão Geral',
+        title: 'Indicadores Executivos & Funil SDR',
+        desc: 'Acompanhamento em tempo real do Score de Saúde da Base, cobertura de carteira RCA, conversões e alertas prioritários.',
+        html: `<div class="preview-frame">
+          <div class="mock-kpis">
+            <div class="mock-kpi"><div style="font-size:0.68rem;color:var(--text-muted);">SAÚDE BASE</div><div class="mock-kpi-v" style="color:var(--p-cyan);">94%</div></div>
+            <div class="mock-kpi"><div style="font-size:0.68rem;color:var(--text-muted);">PENDÊNCIAS</div><div class="mock-kpi-v" style="color:var(--p-amber);">3</div></div>
+            <div class="mock-kpi"><div style="font-size:0.68rem;color:var(--text-muted);">RECEITA SDR</div><div class="mock-kpi-v" style="color:var(--p-emerald);">R$ 28,5k</div></div>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">Funil: Recebidos (100%) → Distribuídos (85%) → Qualificados (62%) → Convertidos (34%)</div>
+        </div>`
+      },
+      {
+        badge: 'Módulo 02 • Saneamento & CSV',
+        title: 'Mapeador CRM-Agnóstico & Anti-Colisão',
+        desc: 'Importa planilhas de qualquer CRM, normaliza em E.164, detecta telefones de RCAs e homologa centrais legítimas.',
+        html: `<div class="preview-frame">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <span class="badge badge-ok">valid_unique</span>
+            <span class="badge badge-info">legitimate_central</span>
+            <span class="badge badge-purple">rca_phone</span>
+            <span class="badge badge-danger">ambiguous_shared_phone</span>
+          </div>
+          <div style="font-size:0.79rem; color:var(--text-secondary);">Colunas detectadas automaticamente: <code>razao_social → Empresa</code> • <code>celular → Telefone E.164</code> • <code>cod_rep → RCA</code></div>
+        </div>`
+      },
+      {
+        badge: 'Módulo 03 • Fila de Revisão',
+        title: 'Comparação Visual Lado a Lado (VS)',
+        desc: 'Evidências comparadas sem sobrescrita automática. O gestor decide com justificativa gravada em trilha imutável.',
+        html: `<div class="preview-frame">
+          <div style="display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center;">
+            <div class="mock-panel"><strong>Maria Costa</strong><br><span style="color:var(--text-muted);">Grupo Alfa • RCA-01</span></div>
+            <span class="badge badge-danger">VS</span>
+            <div class="mock-panel"><strong>Carlos Rocha</strong><br><span style="color:var(--text-muted);">Beta SA • RCA-02</span></div>
+          </div>
+        </div>`
+      },
+      {
+        badge: 'Módulo 04 • Contatos 360º & RBAC',
+        title: 'Visão 360º, Carteira & Isolamento LGPD',
+        desc: 'Linha do tempo completa de propriedade, opt-in/opt-out e alternador ao vivo entre Diretoria, Central e RCA.',
+        html: `<div class="preview-frame">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong>Renata Vasconcelos — Grupo Alfa</strong>
+            <span class="badge badge-ok">Opt-In Ativo</span>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">Carteira: <strong>RCA-01 (João Mendes)</strong> • Visão RCA isola 100% os dados de terceiros (HTTP 403).</div>
+        </div>`
+      },
+      {
+        badge: 'Módulo 05 • SDR, Dossiê & FinOps',
+        title: 'Central Omnichannel, SLA 60/40 & Cap Meta',
+        desc: 'Dossiê automático de passagem de bastão, botões interativos, resgate de SLA sem apagar carteira e teto FinOps.',
+        html: `<div class="preview-frame">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span class="badge badge-info">Dossiê: 250 caixas • Urgente</span>
+            <span class="badge badge-ok">Utility R$ 0,05 • Cap OK</span>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-secondary);">Split SLA Ativo: <strong>60% Carteira RCA</strong> + <strong>40% Resgate Central</strong></div>
+        </div>`
+      },
+      {
+        badge: 'Módulo 06 • Auditoria Imutável',
+        title: 'Rastreabilidade & Exportação CSV/JSON',
+        desc: 'Filtros por usuário, entidade e período, histórico exclusivo de transferências de carteira e exportação instantânea.',
+        html: `<div class="preview-frame">
+          <div style="font-size:0.78rem; font-family:monospace; color:var(--text-secondary);">
+            [sale_attributed] lead #4 • split_mode=sla_shared_split • rca=R$ 600,00 • central=R$ 400,00
+          </div>
+        </div>`
+      }
+    ];
+
+    function showShowcase(idx, btn) {
+      document.querySelectorAll('.sc-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = SHOWCASE_DATA[idx];
+      document.getElementById('sc-badge').textContent = d.badge;
+      document.getElementById('sc-title').textContent = d.title;
+      document.getElementById('sc-desc').textContent = d.desc;
+      document.getElementById('sc-preview').innerHTML = d.html;
+    }
+
+    function setPresTheme(pref) {
+      var eff = pref === 'light' ? 'light' : 'dark';
+      try { localStorage.setItem('lux_theme_preference', eff); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', eff);
+      document.documentElement.setAttribute('data-theme-pref', eff);
+      document.querySelectorAll('.theme-opt').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-theme-opt') === eff);
+      });
+    }
+
+    setPresTheme((function () {
+      try { return localStorage.getItem('lux_theme_preference') || 'dark'; } catch (e) { return 'dark'; }
+    })());
+    showShowcase(0, document.querySelector('.sc-tab'));
+  </script>
+</body>
+</html>
