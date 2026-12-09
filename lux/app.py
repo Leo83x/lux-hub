@@ -104,7 +104,7 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
         yield
 
     app = FastAPI(
-        title="Lux — Inteligência Cadastral, Governança de RCAs e SDR",
+        title="Verus — Inteligência Cadastral, Governança de RCAs e SDR",
         version="0.3.0",
         lifespan=lifespan,
     )

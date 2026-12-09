@@ -2539,7 +2539,7 @@ const TOUR_STEPS = [
     mod: 'overview',
     title: '1. Visão Geral & Saúde Cadastral',
     desc: 'Aqui a diretoria acompanha em tempo real o Índice de Saúde Cadastral, cobertura de carteira RCA, funil SDR e pendências prioritárias.',
-    pitch: 'Argumento-chave: Antes de ligar automação de IA no WhatsApp, o LUX audita a saúde da base e isola conflitos sem destruir dados.',
+    pitch: 'Argumento-chave: Antes de ligar automação de IA no WhatsApp, o Verus audita a saúde da base e isola conflitos sem destruir dados.',
     actionLabel: 'Carregar Dados Demo (se vazio)',
     actionFn: () => seedDemo(),
   },
@@ -2558,7 +2558,7 @@ const TOUR_STEPS = [
   {
     mod: 'reviews',
     title: '3. Fila de Revisão Lado a Lado (VS)',
-    desc: 'Quando dois CNPJs compartilham um mesmo telefone ou um número pertence a um representante, o LUX nunca substitui automaticamente por coincidência.',
+    desc: 'Quando dois CNPJs compartilham um mesmo telefone ou um número pertence a um representante, o Verus nunca substitui automaticamente por coincidência.',
     pitch: 'Argumento-chave: Elimina guerra de carteira — o gestor compara evidências lado a lado e registra a decisão com justificativa.',
     actionLabel: 'Filtrar Casos Pendentes',
     actionFn: () => {
@@ -2657,6 +2657,6 @@ function nextTourStep() {
     renderTourStep();
   } else {
     closeDemoTour();
-    showToast('Roteiro concluído', 'Você percorreu os 6 módulos do LUX.');
+    showToast('Roteiro concluído', 'Você percorreu os 6 módulos do Verus.');
   }
 }
